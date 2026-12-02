@@ -248,3 +248,19 @@ html,body{overflow-x:clip}
 .pt{position:fixed;inset:0;background:var(--ink);z-index:200;transform:scaleY(0);pointer-events:none}
 .suites .tall img{will-change:transform}
 .rimg img{will-change:transform}
+
+/* ===== liquid glass circle carousel (Journey section) ===== */
+.glass-carousel{background-color:var(--cream);justify-content:center;align-items:center;height:700px;display:flex;position:relative;overflow:clip}
+.glass-carousel__canvas{width:100%;height:100%;display:block;position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[data-glass-carousel-pointer="grab"] canvas{cursor:grab}
+[data-glass-carousel-pointer="grabbing"] canvas{cursor:grabbing}
+.glass-carousel__list{scroll-snap-type:x mandatory;justify-content:flex-start;align-items:center;padding-left:2em;padding-right:2em;display:flex;position:absolute;inset:0;overflow-x:auto}
+[data-glass-carousel="canvas"] [data-glass-carousel-list]{width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.glass-carousel__item{scroll-snap-align:center;flex:none;height:63%}
+[data-glass-carousel-item] [data-glass-carousel-content]{visibility:hidden}
+.glass-carousel__item-img{object-fit:cover;height:100%;display:block}
+.glass-carousel__item-p{margin:0;font-family:var(--serif);font-size:34px;line-height:1.15;color:var(--ink)}
+.glass-carousel__item-p.is--faded{font-family:var(--sans);font-size:16px;opacity:.65;margin-top:8px;line-height:1.45}
+.glass-carousel__caption{pointer-events:none;text-align:center;padding:0 1em;position:absolute;top:6%;left:50%;transform:translate(-50%);width:min(680px,90%)}
+.glass-carousel__counter{pointer-events:none;text-align:center;background-color:rgba(31,28,25,.06);border-radius:.25em;min-width:5em;padding:.625em 1em;font-size:15px;position:absolute;bottom:5%;left:50%;transform:translate(-50%);color:var(--ink)}
+@media(max-width:809px){.glass-carousel{height:560px}.glass-carousel__item-p{font-size:26px}}
