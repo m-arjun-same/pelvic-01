@@ -234,3 +234,17 @@ footer .more-link{color:var(--cream)}
 html,body{overflow-x:clip}
 .foot-cols a{display:block;margin-bottom:12px;color:rgba(251,243,228,.9)}
 .foot-cols h4{margin-bottom:18px}
+
+/* ===== motion layer v2: masks, sweeps, page wipe ===== */
+.wm{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.wi{display:inline-block;will-change:transform}
+.more-link,.link-arrow{text-decoration:none;background:linear-gradient(currentColor,currentColor) left calc(100% - 2px)/100% 1.5px no-repeat;transition:background-size .45s cubic-bezier(.76,0,.24,1);padding-bottom:4px}
+.more-link:hover,.link-arrow:hover{background-size:0% 1.5px}
+.bigrow h3{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.bigrow:hover h3{transform:translateX(16px)}
+.bigrow .arr{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.bigrow:hover .arr{transform:translateX(10px)}
+.outline-btn{transition:.35s}
+.pt{position:fixed;inset:0;background:var(--ink);z-index:200;transform:scaleY(0);pointer-events:none}
+.suites .tall img{will-change:transform}
+.rimg img{will-change:transform}

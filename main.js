@@ -10,6 +10,8 @@
     lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
     if (hasGsap) {
       lenis.on("scroll", function(){ if (typeof ScrollTrigger !== "undefined") ScrollTrigger.update(); });
+      var skewTo = gsap.quickTo(".marquee .track", "skewX", { duration:.45, ease:"power3" });
+      lenis.on("scroll", function(e){ skewTo(gsap.utils.clamp(-5, 5, (e.velocity || 0) * -0.35)); });
       gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
       gsap.ticker.lagSmoothing(0);
     } else {
@@ -94,3 +96,46 @@ if (window.gsap && window.ScrollTrigger) {
   if (corners.length) gsap.from(corners, { scale:.55, opacity:0, duration:1.1, ease:"power3.out", stagger:.1,
     scrollTrigger:{ trigger: ".cta-block", start:"top 75%" } });
 }
+
+// ===== motion layer v2: split titles, clip reveals, page wipe, velocity skew =====
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // page transition overlay
+  var pt = document.createElement("div"); pt.className = "pt"; document.body.appendChild(pt);
+  window.addEventListener("pageshow", function(){ pt.style.display = "none"; pt.style.transform = "scaleY(0)"; });
+  if (window.gsap && !reduce) {
+    gsap.set(pt, { scaleY:1, transformOrigin:"top" });
+    gsap.to(pt, { scaleY:0, duration:.8, ease:"power4.inOut", delay:.1, onComplete:function(){ pt.style.display="none"; } });
+    document.querySelectorAll("a[href]").forEach(function(a){
+      var href = a.getAttribute("href");
+      if (!href || href.indexOf("#") === 0 || a.target === "_blank" || /^(https?:)?\/\//.test(href) || /^(tel:|mailto:)/.test(href)) return;
+      a.addEventListener("click", function(e){
+        e.preventDefault();
+        pt.style.display = "block";
+        gsap.fromTo(pt, { scaleY:0, transformOrigin:"bottom" }, { scaleY:1, duration:.55, ease:"power4.inOut",
+          onComplete:function(){ window.location.href = href; } });
+      });
+    });
+  }
+  if (!window.gsap || typeof ScrollTrigger === "undefined" || reduce) return;
+  // split section titles into masked words that rise on enter
+  document.querySelectorAll(".sec-title h2, .cta-block h2").forEach(function(h){
+    var words = h.textContent.trim().split(/\s+/);
+    h.innerHTML = words.map(function(w){ return '<span class="wm"><span class="wi">' + w + '</span></span>'; }).join(" ");
+    gsap.fromTo(h.querySelectorAll(".wi"), { yPercent:115 }, { yPercent:0, duration:1.05, ease:"power4.out", stagger:.05,
+      scrollTrigger:{ trigger:h, start:"top 86%" } });
+  });
+  // image clip reveals: curtain lifts, picture settles
+  document.querySelectorAll(".about-img, .testi figure, .gal-big, .act figure, .herofig, .split figure, .rimg").forEach(function(f){
+    gsap.fromTo(f, { clipPath:"inset(100% 0 0 0)" }, { clipPath:"inset(0% 0 0 0)", duration:1.25, ease:"power4.inOut",
+      scrollTrigger:{ trigger:f, start:"top 88%" } });
+    var im = f.querySelector("img");
+    if (im) gsap.fromTo(im, { scale:1.28 }, { scale:1, duration:1.6, ease:"power3.out",
+      scrollTrigger:{ trigger:f, start:"top 88%" } });
+  });
+  // service row images drift as rows pass
+  document.querySelectorAll(".rimg img").forEach(function(im){
+    gsap.fromTo(im, { yPercent:-10 }, { yPercent:10, ease:"none",
+      scrollTrigger:{ trigger: im.closest(".row"), start:"top bottom", end:"bottom top", scrub:true } });
+  });
+})();
