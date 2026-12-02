@@ -39,9 +39,9 @@
     });
     // hero intro
     var heroTl = gsap.timeline({ defaults:{ ease:"power3.out" } });
-    heroTl.from(".hero h1, .pagehero h1", { yPercent:60, opacity:0, duration:1.2 })
-          .from(".hero .tag, .pagehero p", { y:24, opacity:0, duration:.9 }, "-=.7")
-          .from(".collage figure, .herofig", { y:60, opacity:0, duration:1, stagger:.12 }, "-=.6");
+    heroTl.from(".banner h1, .pagehero h1", { yPercent:60, opacity:0, duration:1.2 })
+          .from(".banner .cta-row, .pagehero p", { y:24, opacity:0, duration:.9 }, "-=.7")
+          .from(".scatter, .herofig", { y:60, opacity:0, duration:1, stagger:.12 }, "-=.6");
   } else {
     document.querySelectorAll("[data-reveal]").forEach(function(el){ el.style.opacity=1; el.style.transform="none"; });
   }
@@ -56,3 +56,41 @@
     window.open("https://wa.me/16478915272?text=" + encodeURIComponent(text), "_blank");
   });
 })();
+
+// suites: sticky tall image swaps to the care area in view (reference behaviour)
+(function(){
+  var tall = document.querySelector(".suites .tall img");
+  var items = document.querySelectorAll(".suite-item[data-big]");
+  if (items.length) items[0].classList.add("active");
+  if (!tall || !items.length || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting) {
+        items.forEach(function(it){ it.classList.remove("active"); });
+        e.target.classList.add("active");
+        var src = e.target.getAttribute("data-big");
+        if (src && tall.getAttribute("src") !== src) {
+          gsap.to(tall, { opacity:0, duration:.25, onComplete:function(){ tall.src = src; gsap.to(tall, { opacity:1, duration:.4 }); } });
+        }
+      }
+    });
+  }, { rootMargin: "-40% 0px -40% 0px" });
+  items.forEach(function(it){ io.observe(it); });
+})();
+// pinned word band: lines scrub in over the tall section
+if (window.gsap && window.ScrollTrigger) {
+  var stage = document.querySelector(".pinband");
+  if (stage) {
+    var tl = gsap.timeline({ scrollTrigger:{ trigger: stage, start:"top bottom", end:"bottom bottom", scrub:.6 } });
+    tl.from(".pin-l1", { y:90, opacity:0, duration:1 })
+      .from(".pinband .dash", { scaleX:0, duration:.5 }, "-=.3")
+      .from(".pin-l2", { y:90, opacity:0, duration:1 }, "-=.2");
+  }
+  // gallery strip drifts with scroll (reference marquee is scroll-driven)
+  var track = document.querySelector(".marquee .track");
+  if (track) gsap.to(track, { xPercent:-18, ease:"none", scrollTrigger:{ trigger: track.closest(".marquee"), start:"top bottom", end:"bottom top", scrub:true } });
+  // cta corner photos ease out from centre as the block arrives
+  var corners = document.querySelectorAll(".cta-block .corner");
+  if (corners.length) gsap.from(corners, { scale:.55, opacity:0, duration:1.1, ease:"power3.out", stagger:.1,
+    scrollTrigger:{ trigger: ".cta-block", start:"top 75%" } });
+}
