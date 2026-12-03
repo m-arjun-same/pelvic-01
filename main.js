@@ -139,3 +139,10 @@ if (window.gsap && window.ScrollTrigger) {
       scrollTrigger:{ trigger: im.closest(".row"), start:"top bottom", end:"bottom top", scrub:true } });
   });
 })();
+
+/* Stagger testimonials */
+(function(){var root=document.querySelector('[data-stag]');if(!root)return;var cards=[].slice.call(root.querySelectorAll('[data-stag-card]'));var N=cards.length,a=Math.floor(N/2);function render(){var w=cards[0].offsetWidth,step=w*0.54;cards.forEach(function(c,i){var d=((i-a)%N+N)%N;if(d>N/2)d-=N;var ad=Math.abs(d);c.style.transform='translateX('+(d*step)+'px) translateY('+(ad*16)+'px) rotate('+(d*5)+'deg)';c.style.zIndex=String(60-ad);c.style.opacity=ad>3?'0':'1';c.style.pointerEvents=ad>2?'none':'auto';c.style.transitionDelay=(ad*35)+'ms';c.classList.toggle('is-active',d===0);});}
+root.querySelector('[data-stag-prev]').addEventListener('click',function(){a=(a-1+N)%N;render();});
+root.querySelector('[data-stag-next]').addEventListener('click',function(){a=(a+1)%N;render();});
+cards.forEach(function(c,i){c.addEventListener('click',function(){if(i!==a){a=i;render();}});});
+window.addEventListener('resize',render);render();})();
