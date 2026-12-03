@@ -7,7 +7,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-body{background:linear-gradient(118deg,#CDE9FD 0%,#F2F9FF 54%,#FFFFFF 100%);color:var(--ink);font-family:var(--sans);font-size:20px;line-height:1.5;overflow-x:hidden}
+body{background-color:#2E3192;background-image:radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.016) 100%), linear-gradient(125deg, #2E3192 0%, #1BFFFF 100%);background-attachment:fixed;color:#F2FBFF;font-family:var(--sans);font-size:20px;line-height:1.5;overflow-x:hidden}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,.serif{font-family:var(--serif);font-weight:400}
@@ -287,3 +287,21 @@ h1,h2,h3{color:var(--blue)}
 .stag-btn:hover{background:var(--ink);color:var(--cream)}
 @media (max-width:640px){.stag-stage{height:calc(78vw + 60px)}.stag-card{width:78vw;height:78vw;margin-left:-39vw;padding:20px}.stag-quote{font-size:16.5px}}
 @media (prefers-reduced-motion:reduce){.stag-card{transition:none}}
+
+/* ===== baby-blue gradient theme (Buddy's reference) — light text on the gradient ===== */
+h1,h2,h3{color:#fff}
+.banner h1{color:#fff}
+.sec-title p{color:rgba(255,255,255,.88)}
+.suite-item p,.act p,.row p,.note p,.pagehero p,.split p,.article p,.bigrow p,.cta-block p.sub{color:rgba(255,255,255,.82)}
+.quote-meta{color:rgba(255,255,255,.7)}
+.form small{color:rgba(255,255,255,.75)}
+.rows,.bigrows{border-top-color:rgba(255,255,255,.28)}
+.row,.note,.bigrow{border-bottom-color:rgba(255,255,255,.28)}
+.suite-list{border-left-color:rgba(255,255,255,.35)}
+.eyebrow{background:var(--ink)}
+.logo,.nav nav a,.contact-link{color:#fff}
+header.scrolled .logo,header.scrolled .nav nav a,header.scrolled .contact-link{color:var(--ink)}
+.btn.ghost{color:#fff}
+.bigrow:hover h3{color:var(--ink)}
+.bigrow:hover p{color:rgba(0,25,60,.65)}
+.fact b,.incl div,.suite-item .meta span,.stag-card{color:var(--ink)}
